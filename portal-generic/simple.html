@@ -5,7 +5,7 @@
 // Test-only entry to simple-q.html, a plainer twin of q.html with native inputs only.
 // simple.html?v=<layout> sets the sign-in cookie login.html sets, starts a fresh draft when the layout changes
 // (kept under its own localStorage key) and opens the page. Add &fresh to start a fresh draft anyway.
-const NAMES=['std','nodecl','last-reveal','six'];
+const NAMES=['std','nodecl','last-reveal','six','solo'];
 const params=new URLSearchParams(location.search);
 const v=params.get('v')||'std';
 if(!NAMES.includes(v)){document.getElementById('msg').textContent='Unknown layout: '+v+'. Known: '+NAMES.join(', ');}
