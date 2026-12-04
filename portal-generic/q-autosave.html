@@ -129,6 +129,8 @@ $('#logout').onclick=e=>{e.preventDefault();document.cookie='vd_auth=; path=/; m
 $('#notice-submit-button').onclick=next;
 render();
 </script><script>
+// No expiry dialog here: its timer cannot survive a browser that reopens on every decision.
+S.modalShown=true;
 // Autosave variant: every change to an answer is kept in the portal's own draft at once, the way a portal that
 // saves each write on the server behaves, so a browser reopened from the same profile finds the values written.
 ['input','change','click'].forEach(t=>document.addEventListener(t,()=>setTimeout(()=>localStorage.setItem('vd_state',JSON.stringify(S)),0)));
