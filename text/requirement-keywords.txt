@@ -1,0 +1,85 @@
+
+
+
+Requirement keywords: how to read MUST, SHOULD and MAY
+
+About this note
+
+   Specifications, policies and questionnaires often use a small set of
+   capitalised words to say how strongly a rule binds. This note explains
+   what each word means in this fictional test document. It is original
+   text written for automated tests and describes no real standard.
+
+   When a rule is written with one of the keywords in capital letters,
+   read it with the force described below. The same word in lower case
+   is ordinary language and carries no special weight.
+
+1. MUST
+
+   A rule that says MUST (or REQUIRED) is mandatory. A product that does
+   not do it does not conform, and no reasonable exception exists.
+
+2. MUST NOT
+
+   A rule that says MUST NOT (or FORBIDDEN) is a prohibition. Doing the
+   thing makes the product non-conforming.
+
+3. SHOULD
+
+   A rule that says SHOULD (or RECOMMENDED) is the expected behaviour.
+   There may be a good reason to depart from it in a particular case,
+   but the reason has to be understood and weighed before the departure
+   is made, and it is worth writing down.
+
+4. SHOULD NOT
+
+   A rule that says SHOULD NOT (or NOT RECOMMENDED) names behaviour that
+   is normally unwise. It may be acceptable in a particular case for a
+   reason that has been understood and weighed.
+
+5. MAY
+
+   A rule that says MAY (or OPTIONAL) leaves the choice open. One
+   product can include the feature and another can leave it out, and
+   both conform. A product that leaves the feature out still has to work
+   with a product that includes it, and the reverse.
+
+Using the keywords with care
+
+   Use the keywords sparingly. A document in which every sentence says
+   MUST gives the reader no way to tell what matters most. Keep the
+   capitalised words for rules where a failure to follow them changes
+   the outcome: a lost record, a wrong figure, a broken link between two
+   parties.
+
+   Do not use a keyword to describe what a product happens to do today.
+   Describe it in plain words instead. The keywords state what is
+   asked of a product, not what was observed in it.
+
+   When the effect of ignoring a rule is a risk to people or to the
+   environment, say so in the text beside the rule. The reader should
+   not have to guess why it is there.
+
+Examples
+
+   A supplier questionnaire might say:
+
+      The respondent MUST name the legal entity that answers.
+      The respondent SHOULD attach the current environmental policy.
+      The respondent MAY add a comment to any answer.
+
+   A reader of that text knows that a missing entity name blocks the
+   submission, that a missing policy is a gap needing an explanation,
+   and that comments are welcome but never needed.
+
+Notes for test authors
+
+   A test that checks wording should match the capitalised keyword
+   exactly, because a change from SHOULD to MUST changes the promise.
+
+   A test that checks behaviour should treat MUST and MUST NOT as
+   hard failures, SHOULD and SHOULD NOT as warnings that need a
+   recorded reason, and MAY as never a failure.
+
+   This note is plain text on purpose, so that encoding, line length
+   and whitespace handling can be checked on it without a markup layer.
